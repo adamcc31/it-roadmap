@@ -1,83 +1,51 @@
 <div class="hidden lg:block">
     <aside class="w-60" aria-label="Sidebar">
         <div class="overflow-y-auto space-y-4">
-            <ul class="space-y-2 pb-4 border-b border-gray-200 dark:border-white/10">
-                <li>
-                    <a @class([
-                        'flex items-center h-10 px-2 space-x-2 transition rounded-lg',
-                        'text-white bg-brand-500 dark:bg-white/5 dark:hover:bg-white/5 dark:text-brand-400' => request()->is(
-                            '/'),
-                        'hover:bg-gray-500/5 focus:bg-brand-500/10 focus:text-brand-600 focus:outline-none dark:hover:bg-white/5 dark:text-brand-500' => !request()->is(
-                            '/'),
-                    ]) href="{{ route('home') }}">
+            <flux:navlist>
+                <flux:navlist.item
+                    :href="route('home')"
+                    :current="request()->is('/')"
+                    icon="home"
+                >
+                    {{ trans('general.dashboard') }}
+                </flux:navlist.item>
 
-                        <x-heroicon-o-home @class(['w-5 h-5', 'text-gray-500' => !request()->is('/')]) />
+                <flux:navlist.item
+                    :href="route('my')"
+                    :current="request()->is('my')"
+                    icon="queue-list"
+                >
+                    {{ trans('items.my-items') }}
+                </flux:navlist.item>
 
-                        <span @class([
-                            'font-normal',
-                            'text-gray-900 dark:text-gray-200' => !request()->is('/'),
-                        ])>{{ trans('general.dashboard') }}</span>
-                    </a>
-                </li>
+                <flux:navlist.item
+                    :href="route('profile')"
+                    :current="request()->is('profile')"
+                    icon="user"
+                >
+                    {{ trans('auth.profile') }}
+                </flux:navlist.item>
 
-                <li>
-                    <a @class([
-                        'flex items-center h-10 px-2 space-x-2 transition rounded-lg',
-                        'text-white bg-brand-500 dark:bg-white/5 dark:hover:bg-white/5 dark:text-brand-400' => request()->is(
-                            'my'),
-                        'hover:bg-gray-500/5 focus:bg-brand-500/10 focus:text-brand-600 focus:outline-none dark:hover:bg-white/5 dark:focus:text-gray-200 dark:text-gray-200' => !request()->is(
-                            'my'),
-                    ]) href="{{ route('my') }}">
-                        <x-heroicon-o-queue-list @class(['w-5 h-5', 'text-gray-500' => !request()->is('my')]) />
-
-                        <span class="font-medium">{{ trans('items.my-items') }}</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a @class([
-                        'flex items-center h-10 px-2 space-x-2 transition rounded-lg',
-                        'text-white bg-brand-500 dark:bg-white/5 dark:hover:bg-white/5 dark:text-brand-400' => request()->is(
-                            'profile'),
-                        'hover:bg-gray-500/5 focus:bg-brand-500/10 focus:text-brand-600 focus:outline-none dark:hover:bg-white/5 dark:focus:text-gray-200 dark:text-gray-200' => !request()->is(
-                            'profile'),
-                    ]) href="{{ route('profile') }}">
-                        <x-heroicon-o-user @class(['w-5 h-5', 'text-gray-500' => !request()->is('profile')]) />
-
-                        <span class="font-medium">{{ trans('auth.profile') }}</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a @class([
-                        'flex items-center h-10 px-2 space-x-2 transition rounded-lg',
-                        'text-white bg-brand-500 dark:bg-white/5 dark:hover:bg-white/5 dark:text-brand-400' => request()->is(
-                            'activity'),
-                        'hover:bg-gray-500/5 focus:bg-brand-500/10 focus:text-brand-600 focus:outline-none dark:hover:bg-white/5 dark:focus:text-gray-200 dark:text-gray-200' => !request()->is(
-                            'activity'),
-                    ]) href="{{ route('activity') }}">
-                        <x-heroicon-o-clock @class(['w-5 h-5', 'text-gray-500' => !request()->is('activity')]) />
-
-                        <span class="font-medium">{{ trans('general.activity') }}</span>
-                    </a>
-                </li>
+                <flux:navlist.item
+                    :href="route('activity')"
+                    :current="request()->is('activity')"
+                    icon="clock"
+                >
+                    {{ trans('general.activity') }}
+                </flux:navlist.item>
 
                 @if (app(App\Settings\GeneralSettings::class)->enable_changelog)
-                    <li>
-                        <a @class([
-                            'flex items-center h-10 px-2 space-x-2 transition rounded-lg',
-                            'text-white bg-brand-500 dark:bg-white/5 dark:hover:bg-white/5 dark:text-brand-400' => request()->is(
-                                'changelog*'),
-                            'hover:bg-gray-500/5 focus:bg-brand-500/10 focus:text-brand-600 focus:outline-none dark:hover:bg-white/5 dark:focus:text-gray-200 dark:text-gray-200' => !request()->is(
-                                'changelog*'),
-                        ]) href="{{ route('changelog') }}">
-                            <x-heroicon-o-rss @class(['w-5 h-5', 'text-gray-500' => !request()->is('changelog*')]) />
-
-                            <span class="font-medium">{{ trans('changelog.changelog') }}</span>
-                        </a>
-                    </li>
+                    <flux:navlist.item
+                        :href="route('changelog')"
+                        :current="request()->is('changelog*')"
+                        icon="rss"
+                    >
+                        {{ trans('changelog.changelog') }}
+                    </flux:navlist.item>
                 @endif
-            </ul>
+            </flux:navlist>
+
+            <flux:separator />
             <div>
                 {{--
                 <p class="px-2 text-lg font-semibold mb-2">{{ trans('projects.projects') }}</p>

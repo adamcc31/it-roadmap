@@ -1,27 +1,20 @@
-<x-modal>
-    <x-slot name="title">
+<flux:modal wire:close="closeModal" name="create-item">
+    <div class="space-y-6">
         <div class="flex justify-between items-center">
-            <div>
-                {{ trans('items.create') }}
-            </div>
-            <div class="text-medium">
-                <button wire:click="$dispatch('closeModal')">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                         stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
+            <flux:heading size="lg">{{ trans('items.create') }}</flux:heading>
+            <flux:button variant="ghost" size="sm" wire:click="$dispatch('closeModal')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </flux:button>
         </div>
 
-    </x-slot>
-
-    @auth
-        <x-slot name="content">
+        @auth
             @if(! auth()->user()->needsToVerifyEmail())
                 <div @class(['hidden' => !$similarItems->count()])>
-                    <h3 class="mb-2">{{ trans('items.similar-results') }}</h3>
-                    <ul class="max-h-20 overflow-y-auto list-disc list-inside">
+                    <flux:subheading>{{ trans('items.similar-results') }}</flux:subheading>
+                    <ul class="max-h-20 overflow-y-auto list-disc list-inside mt-2">
                         @foreach($similarItems as $similarItem)
                             <li>
                                 <a href="{{ route('items.show', $similarItem->slug ?? '') }}"
@@ -35,34 +28,34 @@
 
                 {{ $this->form }}
             @else
-            <div class="alert-info">
-                {{ trans('auth.verify-notice') }}
-                {{ trans('auth.verify-if-not-received') }},
-                <form method="POST" action="{{ route('verification.resend') }}">
-                    @csrf
-                    <button type="submit" class="border-b border-dotted border-blue-500 font-semibold">{{ trans('auth.verify-request-new') }}</button>.
-                </form>
-            </div>
+                <flux:callout variant="warning" icon="exclamation-triangle">
+                    {{ trans('auth.verify-notice') }}
+                    {{ trans('auth.verify-if-not-received') }},
+                    <form method="POST" action="{{ route('verification.resend') }}" class="inline">
+                        @csrf
+                        <flux:button type="submit" variant="ghost" size="sm" class="border-b border-dotted border-blue-500 font-semibold">
+                            {{ trans('auth.verify-request-new') }}
+                        </flux:button>.
+                    </form>
+                </flux:callout>
             @endif
-        </x-slot>
-    @endauth
-    @guest
-        <x-slot name="content">
-            <p>{{ trans('items.login_to_submit_item') }}</p>
-        </x-slot>
-    @endguest
-
-    <x-slot name="buttons">
-        @auth
-            @if(!auth()->user()->needsToVerifyEmail())
-                <x-filament::button wire:click="submit">
-                    {{ trans('items.create') }}
-                </x-filament::button>
-            @endif()
         @endauth
+        @guest
+            <p>{{ trans('items.login_to_submit_item') }}</p>
+        @endguest
 
-        <x-filament::button color="secondary" wire:click="$dispatch('closeModal')">
-            {{ trans('general.close') }}
-        </x-filament::button>
-    </x-slot>
-</x-modal>
+        <div class="flex justify-end gap-3">
+            @auth
+                @if(!auth()->user()->needsToVerifyEmail())
+                    <flux:button wire:click="submit">
+                        {{ trans('items.create') }}
+                    </flux:button>
+                @endif()
+            @endauth
+
+            <flux:button variant="outline" wire:click="$dispatch('closeModal')">
+                {{ trans('general.close') }}
+            </flux:button>
+        </div>
+    </div>
+</flux:modal>

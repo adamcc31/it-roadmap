@@ -32,6 +32,7 @@
 
     @livewireStyles
     @filamentStyles
+    @fluxStyles
     @vite('resources/css/app.css')
 
     @include('partials.meta')
@@ -105,5 +106,6 @@
 <script src="https://cdn.usefathom.com/script.js" data-site="{{ config('services.fathom.site_id') }}" defer></script>
 @endif
 {!! app(\App\Settings\GeneralSettings::class)->custom_scripts !!}
+@fluxScripts
 </body>
 </html>

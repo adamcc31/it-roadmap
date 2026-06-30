@@ -1,0 +1,15 @@
+node_modules
+vendor
+.git
+.github
+docker/
+.idea
+.vscode
+*.log
+.env.example
+phpunit.xml
+phpunit.xml.bak
+tests/
+.dockerignore
+Dockerfile
+docker-compose.yml

@@ -24,10 +24,9 @@
                         </a>
                     </p>
                     @if($comment->user_id === $item->user_id)
-                        <span
-                            class="md:block inline-flex items-center justify-center py-0.5 px-2 text-xs font-semibold tracking-tight text-brand-900 rounded-full bg-brand-200">
-                            {{ trans('comments.item-author') }}
-                        </span>
+                    <flux:badge size="sm" variant="filled" color="brand">
+                        {{ trans('comments.item-author') }}
+                    </flux:badge>
                     @endif
                 </div>
             </div>
@@ -44,12 +43,9 @@
             @if($comment->created_at != $comment->updated_at)
                 <span>&centerdot;</span>
 
-                <span
-                    x-data="{ tooltip: '{{ $comment->updated_at->isoFormat('L LTS') }}' }"
-                    x-tooltip="tooltip"
-                    class="md:block inline-flex items-center justify-center py-0.5 px-2 text-xs font-medium tracking-tight text-gray-700 rounded-full bg-gray-500/10 dark:bg-gray-600 dark:text-gray-300">
-                    {{ trans('comments.edited') }}
-                </span>
+                    <flux:badge size="sm" variant="outline">
+                        {{ trans('comments.edited') }}
+                    </flux:badge>
             @endif
         </div>
 
@@ -84,9 +80,9 @@
         <form wire:submit="submit" class="space-y-4 mt-4 px-2">
             {{ $this->form }}
 
-            <x-filament::button wire:click="submit">
+            <flux:button wire:click="submit">
                 {{ trans('comments.submit') }}
-            </x-filament::button>
+            </flux:button>
 
             <a wire:click="reply()" class="text-xs font-medium text-gray-500 ml-3 cursor-pointer">
                 {{ trans('comments.cancel') }}

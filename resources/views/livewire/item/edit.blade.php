@@ -4,8 +4,8 @@
     <form wire:submit="submit" class="space-y-5">
         {{ $this->form }}
 
-        <x-filament::button wire:click="submit">
+        <flux:button wire:click="submit">
             {{ trans('items.edit') }}
-        </x-filament::button>
+        </flux:button>
     </form>
 </div>

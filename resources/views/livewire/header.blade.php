@@ -18,16 +18,18 @@
                 @if(app(\App\Settings\ColorSettings::class)->darkmode)
                     <li x-data="themeToggle">
                         <div class="relative" x-data="{ open: false }">
-                            <button
+                            <flux:button
                                 type="button"
                                 @click="open = !open"
                                 @click.away="open = false"
-                                class="flex items-center justify-center w-10 h-10 transition rounded-lg text-white/90 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20"
+                                variant="ghost"
+                                size="sm"
+                                class="!text-white hover:!bg-white/10"
                             >
-                                <x-heroicon-o-sun x-show="theme === 'light'" class="w-5 h-5 text-white"/>
-                                <x-heroicon-o-moon x-show="theme === 'dark'" class="w-5 h-5 text-white"/>
-                                <x-heroicon-o-computer-desktop x-show="theme === 'auto'" class="w-5 h-5 text-white"/>
-                            </button>
+                                <x-heroicon-o-sun x-show="theme === 'light'" class="w-5 h-5"/>
+                                <x-heroicon-o-moon x-show="theme === 'dark'" class="w-5 h-5"/>
+                                <x-heroicon-o-computer-desktop x-show="theme === 'auto'" class="w-5 h-5"/>
+                            </flux:button>
 
                             <div
                                 x-show="open"
@@ -36,27 +38,18 @@
                                 class="absolute right-0 z-50 mt-2 w-48 origin-top-right rounded-lg bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10"
                             >
                                 <div class="py-1">
-                                    <button
-                                        type="button"
-                                        @click="setTheme('light')"
-                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                                    >
+                                    <button type="button" @click="setTheme('light')"
+                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
                                         <x-heroicon-o-sun class="w-5 h-5"/>
                                         <span>Light</span>
                                     </button>
-                                    <button
-                                        type="button"
-                                        @click="setTheme('dark')"
-                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                                    >
+                                    <button type="button" @click="setTheme('dark')"
+                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
                                         <x-heroicon-o-moon class="w-5 h-5"/>
                                         <span>Dark</span>
                                     </button>
-                                    <button
-                                        type="button"
-                                        @click="setTheme('auto')"
-                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                                    >
+                                    <button type="button" @click="setTheme('auto')"
+                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
                                         <x-heroicon-o-computer-desktop class="w-5 h-5"/>
                                         <span>Auto</span>
                                     </button>
@@ -67,32 +60,32 @@
                 @endif
 
                 <li>
-                    <button
+                    <flux:button
                         type="button"
                         @click="$dispatch('open-spotlight')"
-                        class="inline-flex items-center gap-2 !px-3 !py-1.5 rounded-lg text-white hover:text-white hover:bg-white/10 focus:ring-white/20 transition focus:outline-none focus:ring-2"
+                        variant="ghost"
+                        size="sm"
+                        class="!text-white hover:!bg-white/10"
                     >
                         <x-heroicon-o-magnifying-glass class="w-5 h-5" />
                         <span>{{ trans('spotlight.search_button') }}</span>
                         <kbd class="hidden sm:inline-block ml-1 rounded border border-white/20 px-2 py-0.5 text-xs font-semibold">
                             ⌘K
                         </kbd>
-                    </button>
+                    </flux:button>
                 </li>
 
                 @guest
                     <li>
-                        <a class="inline-flex items-center gap-2 px-3 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-white/20"
-                           href="{{ route('login') }}">
+                        <flux:button as="a" href="{{ route('login') }}" variant="ghost" class="!text-white hover:!bg-white/10">
                             {{ trans('auth.login') }}
-                        </a>
+                        </flux:button>
                     </li>
                     @if(! app(App\Settings\GeneralSettings::class)->disable_user_registration)
                         <li>
-                            <a class="inline-flex items-center gap-2 px-3 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-white/20"
-                               href="{{ route('register') }}">
+                            <flux:button as="a" href="{{ route('register') }}" variant="ghost" class="!text-white hover:!bg-white/10">
                                 {{ trans('auth.register') }}
-                            </a>
+                            </flux:button>
                         </li>
                     @endif
                 @endguest
@@ -100,21 +93,15 @@
                 @auth
                     @if(auth()->user()->hasAdminAccess())
                         <li>
-                            <a class="flex items-center justify-center w-10 h-10 transition rounded-lg hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20"
-                               href="{{ \Filament\Pages\Dashboard::getUrl() }}">
-                                <x-heroicon-o-cog class="w-5 h-5 text-white"/>
-                            </a>
+                            <flux:button as="a" href="{{ \Filament\Pages\Dashboard::getUrl() }}" variant="ghost" class="!text-white hover:!bg-white/10 !p-2">
+                                <x-heroicon-o-cog class="w-5 h-5"/>
+                            </flux:button>
                         </li>
                     @endif
                     <li>
-                        <a href="{{ route('profile') }}" class="flex items-center justify-center w-10 h-10 transition rounded-lg hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20">
-                            <div class="relative w-8 h-8 rounded-full ring-2 ring-white/20">
-                                <div class="absolute inset-0 bg-gray-200 rounded-full animate-pulse"></div>
-                                <img class="absolute inset-0 object-cover rounded-full"
-                                     src="{{ auth()->user()->getGravatar() }}"
-                                     alt="{{ auth()->user()->name }}">
-                            </div>
-                        </a>
+                        <flux:button as="a" href="{{ route('profile') }}" variant="ghost" class="!text-white hover:!bg-white/10 !p-1">
+                            <flux:avatar size="sm" src="{{ auth()->user()->getGravatar() }}" alt="{{ auth()->user()->name }}" />
+                        </flux:button>
                     </li>
                 @endauth
 
@@ -123,103 +110,59 @@
                 </li>
             </ul>
 
-            <!-- Hamburger -->
+            <!-- Mobile hamburger -->
             <div class="lg:hidden">
-                <button
-                        class="text-white flex items-center justify-center w-10 h-10 -mr-2 transition rounded-full focus:outline-none"
-                        x-on:click="open = !open"
-                        type="button">
+                <flux:button
+                    variant="ghost"
+                    class="!text-white"
+                    @click="open = !open"
+                >
                     <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                              d="M4.75 5.75H19.25"/>
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                              d="M4.75 18.25H19.25"/>
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                              d="M4.75 12H19.25"/>
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.75 5.75H19.25"/>
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.75 18.25H19.25"/>
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.75 12H19.25"/>
                     </svg>
-                </button>
+                </flux:button>
             </div>
         </nav>
 
         <!-- Mobile menu -->
-        <nav class="-mx-2 lg:hidden"
-             x-show="open"
-             x-cloak>
+        <div class="-mx-2 lg:hidden" x-show="open" x-cloak>
             <div class="border-t border-brand-400 dark:border-white/10"></div>
 
-            <ul class="flex flex-col py-2 space-y-1 text-sm font-medium text-white">
-                <li>
-                    <a class="block p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400"
-                       href="{{ route('home') }}">
-                        {{ trans('general.dashboard') }}
-                    </a>
-                </li>
+            <nav class="flex flex-col py-2 space-y-1 text-sm font-medium text-white">
+                <flux:navlist>
+                    <flux:navlist.item href="{{ route('home') }}">{{ trans('general.dashboard') }}</flux:navlist.item>
+                    <flux:navlist.item href="{{ route('my') }}">{{ trans('items.my-items') }}</flux:navlist.item>
+                    <flux:navlist.item href="{{ route('profile') }}">{{ trans('auth.profile') }}</flux:navlist.item>
+                    <flux:navlist.item href="{{ route('activity') }}">{{ trans('general.activity') }}</flux:navlist.item>
+                    @if(app(App\Settings\GeneralSettings::class)->enable_changelog)
+                        <flux:navlist.item href="{{ route('changelog') }}">{{ trans('changelog.changelog') }}</flux:navlist.item>
+                    @endif
+                </flux:navlist>
 
-                <li>
-                    <a class="block p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400"
-                       href="{{ route('my') }}">
-                        {{ trans('items.my-items') }}
-                    </a>
-                </li>
+                <flux:button
+                    type="button"
+                    @click="$dispatch('open-spotlight')"
+                    variant="ghost"
+                    class="!text-white justify-start"
+                >
+                    <x-heroicon-o-magnifying-glass class="w-5 h-5" />
+                    <span>{{ trans('spotlight.search_button') }}</span>
+                    <kbd class="ml-auto rounded border border-white/20 px-2 py-0.5 text-xs font-semibold">⌘K</kbd>
+                </flux:button>
 
-                <li>
-                    <a class="block p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400"
-                       href="{{ route('profile') }}">
-                        {{ trans('auth.profile') }}
-                    </a>
-                </li>
-
-                <li>
-                    <a class="block p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400"
-                       href="{{ route('activity') }}">
-                        {{ trans('general.activity') }}
-                    </a>
-                </li>
-
-                @if(app(App\Settings\GeneralSettings::class)->enable_changelog)
-                    <li>
-                        <a class="block p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400"
-                           href="{{ route('changelog') }}">
-                            {{ trans('changelog.changelog') }}
-                        </a>
-                    </li>
-                @endif
-
-                <li>
-                    <button
-                        type="button"
-                        @click="$dispatch('open-spotlight')"
-                        class="flex items-center gap-2 w-full p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400 text-left"
-                    >
-                        <x-heroicon-o-magnifying-glass class="w-5 h-5" />
-                        <span>{{ trans('spotlight.search_button') }}</span>
-                        <kbd class="ml-auto rounded border border-white/20 px-2 py-0.5 text-xs font-semibold">
-                            ⌘K
-                        </kbd>
-                    </button>
-                </li>
-
-                <li>
+                <div class="px-2 pt-2">
                     {{ $this->submitItemAction }}
-                </li>
-            </ul>
-        </nav>
+                </div>
+            </nav>
 
-        <nav class="-mx-2 lg:hidden"
-             x-show="open"
-             x-cloak>
-
-            <ul class="flex flex-col py-2 space-y-1 text-sm font-medium text-white">
+            <nav class="flex flex-col py-2 space-y-1 text-sm font-medium text-white">
                 @foreach($projects as $project)
-                    <li>
-                        <a class="block p-2 transition rounded-lg focus:outline-none hover:bg-brand-500-400"
-                           href="{{ route('projects.show', $project) }}">
-                            {{ $project->title }}
-                        </a>
-                    </li>
+                    <flux:navlist.item href="{{ route('projects.show', $project) }}">{{ $project->title }}</flux:navlist.item>
                 @endforeach
-            </ul>
-        </nav>
+            </nav>
+        </div>
     </div>
     <x-filament-actions::modals />
 </header>
