@@ -7,44 +7,13 @@ services:
     restart: unless-stopped
     ports:
       - "1337:8000"
-    environment:
-      DB_CONNECTION: pgsql
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_DATABASE: roadmap
-      DB_USERNAME: roadmap
-      DB_PASSWORD: roadmap_secret
-    depends_on:
-      db:
-        condition: service_healthy
+    env_file:
+      - .env
     volumes:
       - .:/var/www
-    networks:
-      - roadmap
-
-  db:
-    image: postgres:16-alpine
-    container_name: roadmap-db
-    restart: unless-stopped
-    ports:
-      - "5432:5432"
-    environment:
-      POSTGRES_DB: roadmap
-      POSTGRES_USER: roadmap
-      POSTGRES_PASSWORD: roadmap_secret
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U roadmap -d roadmap"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-    networks:
-      - roadmap
+      - vendor_data:/var/www/vendor
+      - node_modules_data:/var/www/node_modules
 
 volumes:
-  pgdata:
-
-networks:
-  roadmap:
-    driver: bridge
+  vendor_data:
+  node_modules_data:

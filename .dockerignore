@@ -1,15 +1,48 @@
+# Dependencies - built inside container at build time
 node_modules
 vendor
+
+# Version control
 .git
+.gitignore
+.gitattributes
 .github
+
+# Docker files (no need to include in context)
 docker/
-.idea
-.vscode
-*.log
-.env.example
-phpunit.xml
-phpunit.xml.bak
-tests/
 .dockerignore
 Dockerfile
 docker-compose.yml
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Laravel storage (runtime only, not in image)
+storage
+bootstrap/cache
+public/storage
+
+# Environment & config
+.env
+.env.*
+
+# Logs & temp
+*.log
+*.tmp
+
+# Documentation & metadata
+*.md
+LICENSE
+.editorconfig
+.styleci.yml
+.php-cs-fixer.php
+.mcp.json
+boost.json
+
+# Tests (not needed in production image)
+tests/
+phpunit.xml
+phpunit.xml.bak

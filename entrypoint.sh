@@ -1,15 +1,21 @@
 #!/bin/bash
+set -e
 
 echo "🚀 Starting Exata Roadmap..."
 
-# Install PHP dependencies if vendor doesn't exist
-if [ ! -d "vendor" ]; then
-    echo "📦 Installing Composer dependencies..."
-    composer install --no-interaction --optimize-autoloader
-fi
+# Ensure storage and bootstrap/cache directories exist (named volumes start empty)
+mkdir -p storage/framework/{sessions,views,cache} storage/logs bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
+chmod -R 775 storage bootstrap/cache 2>/dev/null || true
+
+# Dependencies are already installed at build time (vendor/ and node_modules/ via Dockerfile)
+# No need for composer install or npm install at runtime
 
 # Generate app key if not set
-php artisan key:generate --force 2>/dev/null || true
+if [ -z "$APP_KEY" ]; then
+    echo "🔑 Generating application key..."
+    php artisan key:generate --force
+fi
 
 # Wait for database to be ready
 echo "⏳ Waiting for database..."
@@ -31,20 +37,30 @@ echo "✅ Database is ready!"
 
 # Run migrations
 echo "🗄️  Running migrations..."
-php artisan migrate --force || true
+php artisan migrate --force
 
-# Install NPM dependencies and build if node_modules doesn't exist
-if [ ! -d "node_modules" ]; then
-    echo "📦 Installing NPM dependencies..."
-    npm install
-    npm run build
-fi
+# Ensure admin user exists
+php artisan tinker --execute="
+if (!\App\Models\User::where('email','admin@exata.com')->exists()) {
+    \$u = \App\Models\User::create(['name'=>'Admin','email'=>'admin@exata.com','password'=>bcrypt('123exata@'),'role'=>'admin','email_verified_at'=>now()]);
+    echo 'Admin user created: ' . \$u->email;
+} else {
+    echo 'Admin user already exists';
+}
+" 2>/dev/null || true
 
 # Create storage link
 php artisan storage:link 2>/dev/null || true
 
+# Cache config, routes, and views for production performance
+echo "⚡ Caching for production..."
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
 # Set permissions
-chmod -R 777 storage bootstrap/cache 2>/dev/null || true
+chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
+chmod -R 775 storage bootstrap/cache 2>/dev/null || true
 
 echo "🎉 Exata Roadmap is ready at http://localhost:1337"
 
